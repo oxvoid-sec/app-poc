@@ -1,0 +1,219 @@
+{
+  "uuid": "ba8e1252-e456-4976-b128-684c73ee14da",
+  "type": "crud",
+  "documentation": "Dépôt multipart, liste filtrable par brouillon et type de garantie, retrait d’un document.",
+  "method": "",
+  "endpoint": "guarantee-documents",
+  "responses": [
+    {
+      "uuid": "53de6cfe-b998-4836-95a2-d8560f924493",
+      "body": {},
+      "latency": 0,
+      "statusCode": 200,
+      "label": "Documents envoyés",
+      "headers": [],
+      "bodyType": "DATABUCKET",
+      "filePath": "",
+      "databucketID": "guarantee-documents",
+      "sendFileAsBody": false,
+      "rules": [],
+      "rulesOperator": "OR",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": true,
+      "crudKey": "id",
+      "callbacks": []
+    },
+    {
+      "uuid": "48acc704-c298-4bff-8a46-fd84513934a3",
+      "body": {
+        "code": "METHOD_NOT_ALLOWED",
+        "message": "Cette méthode est indisponible pour les documents."
+      },
+      "latency": 0,
+      "statusCode": 405,
+      "label": "Méthode non autorisée",
+      "headers": [
+        {
+          "key": "Allow",
+          "value": "GET, POST, DELETE"
+        }
+      ],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false,
+      "rules": [
+        {
+          "target": "method",
+          "modifier": "",
+          "value": "^(get|post|delete)$",
+          "invert": true,
+          "operator": "regex"
+        }
+      ],
+      "rulesOperator": "AND",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": false,
+      "crudKey": "id",
+      "callbacks": []
+    },
+    {
+      "uuid": "ae4c964f-d241-4695-8908-aa3257ff72ac",
+      "body": {
+        "code": "METHOD_NOT_ALLOWED",
+        "message": "Indiquez le document à retirer."
+      },
+      "latency": 0,
+      "statusCode": 405,
+      "label": "Retrait par document",
+      "headers": [
+        {
+          "key": "Allow",
+          "value": "GET, POST"
+        }
+      ],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false,
+      "rules": [
+        {
+          "target": "method",
+          "modifier": "",
+          "value": "delete",
+          "invert": false,
+          "operator": "equals"
+        },
+        {
+          "target": "path",
+          "modifier": "",
+          "value": "^/api/guarantee-documents/?$",
+          "invert": false,
+          "operator": "regex"
+        }
+      ],
+      "rulesOperator": "AND",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": false,
+      "crudKey": "id",
+      "callbacks": []
+    },
+    {
+      "uuid": "82e70b60-1fcb-4171-bbe0-5c807b271348",
+      "body": {
+        "code": "INVALID_CONTENT_TYPE",
+        "message": "Envoyez le document dans un formulaire multipart."
+      },
+      "latency": 0,
+      "statusCode": 415,
+      "label": "Format de requête invalide",
+      "headers": [],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false,
+      "rules": [
+        {
+          "target": "method",
+          "modifier": "",
+          "value": "post",
+          "invert": false,
+          "operator": "equals"
+        },
+        {
+          "target": "header",
+          "modifier": "Content-Type",
+          "value": "^multipart/form-data(?:;|$)",
+          "invert": true,
+          "operator": "regex_i"
+        }
+      ],
+      "rulesOperator": "AND",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": false,
+      "crudKey": "id",
+      "callbacks": []
+    },
+    {
+      "uuid": "99ad74b4-1cd3-41c3-92c5-4ef890220364",
+      "body": {
+        "code": "INVALID_DOCUMENT",
+        "message": "Vérifiez les données, le format et la taille du fichier."
+      },
+      "latency": 0,
+      "statusCode": 422,
+      "label": "Document invalide",
+      "headers": [],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false,
+      "rules": [
+        {
+          "target": "method",
+          "modifier": "",
+          "value": "post",
+          "invert": false,
+          "operator": "equals"
+        },
+        {
+          "target": "body",
+          "modifier": "",
+          "value": "guarantee-document-schema",
+          "invert": true,
+          "operator": "valid_json_schema"
+        }
+      ],
+      "rulesOperator": "AND",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": false,
+      "crudKey": "id",
+      "callbacks": []
+    },
+    {
+      "uuid": "18e13126-726d-4c70-bd24-8f16c82089df",
+      "body": {
+        "code": "DOCUMENT_ALREADY_UPLOADED",
+        "message": "Ce document a déjà été pris en compte."
+      },
+      "latency": 0,
+      "statusCode": 409,
+      "label": "Envoi déjà reçu",
+      "headers": [],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false,
+      "rules": [
+        {
+          "target": "method",
+          "modifier": "",
+          "value": "post",
+          "invert": false,
+          "operator": "equals"
+        },
+        {
+          "target": "data_bucket",
+          "modifier": "$['guarantee-documents'][*].id",
+          "value": "{{{body 'id'}}}",
+          "invert": false,
+          "operator": "equals"
+        }
+      ],
+      "rulesOperator": "AND",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": false,
+      "crudKey": "id",
+      "callbacks": []
+    }
+  ],
+  "responseMode": null,
+  "streamingMode": null,
+  "streamingInterval": 0
+}

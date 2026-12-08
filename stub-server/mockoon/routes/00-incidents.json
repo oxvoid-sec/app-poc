@@ -1,0 +1,147 @@
+{
+  "uuid": "0b774e68-fd1b-4718-8b15-6457cdd10649",
+  "type": "http",
+  "documentation": "Incidents déclenchés par X-Mock-Scenario. Les autres requêtes continuent vers leur route.",
+  "method": "all",
+  "endpoint": "*path",
+  "responses": [
+    {
+      "uuid": "807bfe1b-e557-434d-9c38-6e6f26eb815b",
+      "body": {
+        "code": "UNAUTHENTICATED",
+        "message": "La session a expiré."
+      },
+      "latency": 0,
+      "statusCode": 401,
+      "label": "Session expirée",
+      "headers": [
+        {
+          "key": "WWW-Authenticate",
+          "value": "Bearer realm=\"bgfe-sp01-mock\""
+        }
+      ],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false,
+      "rules": [
+        {
+          "target": "header",
+          "modifier": "X-Mock-Scenario",
+          "value": "unauthorized",
+          "invert": false,
+          "operator": "equals"
+        }
+      ],
+      "rulesOperator": "AND",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": false,
+      "crudKey": "id",
+      "callbacks": []
+    },
+    {
+      "uuid": "fd0ecc95-7c54-4920-9a31-d4f2fe0d5dc8",
+      "body": {
+        "code": "RATE_LIMITED",
+        "message": "Réessayez dans quelques secondes."
+      },
+      "latency": 0,
+      "statusCode": 429,
+      "label": "Trop de requêtes",
+      "headers": [
+        {
+          "key": "Retry-After",
+          "value": "3"
+        }
+      ],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false,
+      "rules": [
+        {
+          "target": "header",
+          "modifier": "X-Mock-Scenario",
+          "value": "rate-limited",
+          "invert": false,
+          "operator": "equals"
+        }
+      ],
+      "rulesOperator": "AND",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": false,
+      "crudKey": "id",
+      "callbacks": []
+    },
+    {
+      "uuid": "7ce07366-e3db-40f9-90f0-d278fe318075",
+      "body": {
+        "code": "INTERNAL_ERROR",
+        "message": "Une erreur interne est survenue."
+      },
+      "latency": 0,
+      "statusCode": 500,
+      "label": "Erreur interne",
+      "headers": [],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false,
+      "rules": [
+        {
+          "target": "header",
+          "modifier": "X-Mock-Scenario",
+          "value": "server-error",
+          "invert": false,
+          "operator": "equals"
+        }
+      ],
+      "rulesOperator": "AND",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": false,
+      "crudKey": "id",
+      "callbacks": []
+    },
+    {
+      "uuid": "21874cc7-d2b0-4f5b-92dd-47a9cebbd2b9",
+      "body": {
+        "code": "UNAVAILABLE",
+        "message": "Le service est temporairement indisponible."
+      },
+      "latency": 0,
+      "statusCode": 503,
+      "label": "Indisponibilité",
+      "headers": [
+        {
+          "key": "Retry-After",
+          "value": "2"
+        }
+      ],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false,
+      "rules": [
+        {
+          "target": "header",
+          "modifier": "X-Mock-Scenario",
+          "value": "unavailable",
+          "invert": false,
+          "operator": "equals"
+        }
+      ],
+      "rulesOperator": "AND",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": false,
+      "crudKey": "id",
+      "callbacks": []
+    }
+  ],
+  "responseMode": "FALLBACK",
+  "streamingMode": null,
+  "streamingInterval": 0
+}

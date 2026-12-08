@@ -1,0 +1,61 @@
+{
+  "uuid": "93c73c90-799c-4dc2-8814-b002bb1c8d1a",
+  "id": "guarantee-document-schema",
+  "name": "Schéma de dépôt de document",
+  "documentation": "Valide les champs de formulaire et les métadonnées calculées par Mockoon.",
+  "value": {
+    "type": "object",
+    "required": [
+      "id",
+      "draftId",
+      "guaranteeTypeId",
+      "name",
+      "file"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "draftId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "guaranteeTypeId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "file": {
+        "type": "object",
+        "required": [
+          "filename",
+          "mimetype",
+          "size"
+        ],
+        "properties": {
+          "filename": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mimetype": {
+            "enum": [
+              "application/pdf",
+              "image/jpeg",
+              "image/png"
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000
+          }
+        }
+      }
+    }
+  }
+}

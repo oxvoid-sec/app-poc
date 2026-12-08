@@ -1,0 +1,63 @@
+{
+  "uuid": "b7e6aef3-777c-4cfe-8c19-b0d7b23eacfe",
+  "id": "guarantee-types",
+  "name": "Catalogue des garanties bancaires",
+  "documentation": "Exemples pour un choix direct, une sous-liste et deux sous-listes.",
+  "value": [
+    {
+      "id": "popular",
+      "label": "Les plus choisies",
+      "items": [
+        {
+          "id": "public-procurement",
+          "label": "Marchés publics",
+          "children": [
+            { "id": "public-procurement-be", "label": "Marchés publics (Belgique)", "documentsRequired": true },
+            { "id": "public-procurement-abroad", "label": "Marchés publics (étranger)", "documentsRequired": true }
+          ]
+        },
+        {
+          "id": "performance-bond",
+          "label": "Garantie de bonne exécution",
+          "documentsRequired": false,
+          "description": "Couvre le respect des obligations prévues dans un contrat."
+        },
+        {
+          "id": "advance-payment",
+          "label": "Garantie de restitution d’acompte",
+          "documentsRequired": false
+        }
+      ]
+    },
+    {
+      "id": "by-category",
+      "label": "Toutes les garanties par catégorie",
+      "items": [
+        {
+          "id": "goods-and-services",
+          "label": "Livraison de biens ou de services",
+          "children": [
+            { "id": "payment-guarantee", "label": "Garantie de paiement", "documentsRequired": false },
+            { "id": "performance-bond", "label": "Garantie de bonne exécution", "documentsRequired": false },
+            {
+              "id": "public-procurement",
+              "label": "Marchés publics",
+              "children": [
+                { "id": "public-procurement-be", "label": "Marchés publics (Belgique)", "documentsRequired": true },
+                { "id": "public-procurement-abroad", "label": "Marchés publics (étranger)", "documentsRequired": true }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "construction",
+          "label": "Construction et immobilier",
+          "children": [
+            { "id": "performance-bond", "label": "Garantie de bonne exécution", "documentsRequired": false },
+            { "id": "advance-payment", "label": "Garantie de restitution d’acompte", "documentsRequired": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

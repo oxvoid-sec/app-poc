@@ -1,0 +1,58 @@
+{
+  "uuid": "f84cf03e-acf8-41da-93cf-aeda781bac74",
+  "type": "http",
+  "documentation": "Renvoie le catalogue complet. Les entrées qui ont des enfants ouvrent une sous-liste.",
+  "method": "get",
+  "endpoint": "guarantee-types",
+  "responses": [
+    {
+      "uuid": "6dc1eaf8-4be7-48d2-8b2a-aae9fdb46b17",
+      "body": {},
+      "latency": 0,
+      "statusCode": 200,
+      "label": "Catalogue des garanties",
+      "headers": [],
+      "bodyType": "DATABUCKET",
+      "filePath": "",
+      "databucketID": "guarantee-types",
+      "sendFileAsBody": false,
+      "rules": [],
+      "rulesOperator": "OR",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": true,
+      "crudKey": "id",
+      "callbacks": []
+    },
+    {
+      "uuid": "90e70e67-fe2e-41bf-b616-353c985be445",
+      "body": [],
+      "latency": 0,
+      "statusCode": 200,
+      "label": "Catalogue vide",
+      "headers": [],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false,
+      "rules": [
+        {
+          "target": "header",
+          "modifier": "X-Mock-Scenario",
+          "value": "empty",
+          "invert": false,
+          "operator": "equals"
+        }
+      ],
+      "rulesOperator": "OR",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": false,
+      "crudKey": "id",
+      "callbacks": []
+    }
+  ],
+  "responseMode": null,
+  "streamingMode": null,
+  "streamingInterval": 0
+}

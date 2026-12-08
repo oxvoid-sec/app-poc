@@ -1,0 +1,4 @@
+node_modules/
+dist/
+stub-server/mockoon/bgfe-sp01.mockoon.json
+stub-server/mockoon/.mockoon-*.tmp

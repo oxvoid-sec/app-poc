@@ -1,0 +1,46 @@
+{
+  "uuid": "b6a89567-3732-423a-8b4a-24651731c704",
+  "lastMigration": 33,
+  "name": "bgfe-sp01 — API de développement",
+  "endpointPrefix": "api",
+  "latency": 150,
+  "port": 3100,
+  "hostname": "127.0.0.1",
+  "folders": [],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": false,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Cache-Control",
+      "value": "no-store"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "callbacks": []
+}

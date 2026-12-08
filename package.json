@@ -1,0 +1,31 @@
+{
+  "name": "bgfe-sp01-drafts-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "mock:api": "node stub-server/mockoon/assemble.mjs serve",
+    "mock:build": "node stub-server/mockoon/assemble.mjs",
+    "mock:check": "npm run mock:build && mockoon-cli validate --data stub-server/mockoon/bgfe-sp01.mockoon.json",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.2.2",
+    "@reduxjs/toolkit": "^2.9.0",
+    "idb": "^8.0.3",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-hook-form": "^7.63.0",
+    "react-router-dom": "^7.9.1",
+    "styled-components": "^6.7.0",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@mockoon/cli": "^9.11.0",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.5"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "uuid": "b3ce26a5-126e-40b1-96f5-93b0ae8d92eb",
+  "type": "http",
+  "documentation": "Session du portail simulée pour le contrôle d’accès au parcours.",
+  "method": "get",
+  "endpoint": "session",
+  "responses": [
+    {
+      "uuid": "bfb6a696-2f62-446b-99d3-728ca66bfa0b",
+      "body": { "user": { "id": "utilisateur-demo" } },
+      "latency": 0,
+      "statusCode": 200,
+      "label": "Utilisateur connecté",
+      "headers": [],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false,
+      "rules": [],
+      "rulesOperator": "OR",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": true,
+      "crudKey": "id",
+      "callbacks": []
+    },
+    {
+      "uuid": "5313222f-9473-4f41-9d4f-469d1d988cd4",
+      "body": { "user": null },
+      "latency": 0,
+      "statusCode": 200,
+      "label": "Aucun utilisateur",
+      "headers": [],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false,
+      "rules": [
+        {
+          "target": "header",
+          "modifier": "X-Mock-Scenario",
+          "value": "anonymous",
+          "invert": false,
+          "operator": "equals"
+        }
+      ],
+      "rulesOperator": "OR",
+      "disableTemplating": false,
+      "fallbackTo404": false,
+      "default": false,
+      "crudKey": "id",
+      "callbacks": []
+    }
+  ],
+  "responseMode": null,
+  "streamingMode": null,
+  "streamingInterval": 0
+}

@@ -1,0 +1,7 @@
+{
+  "uuid": "87acc7f0-2bca-4a8d-9282-a20ad5747072",
+  "id": "guarantee-documents",
+  "name": "Documents de garantie",
+  "documentation": "Conserve en mémoire les métadonnées des fichiers traités par Mockoon.",
+  "value": []
+}

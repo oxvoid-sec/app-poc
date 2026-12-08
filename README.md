@@ -46,9 +46,9 @@ Le futur bouton **Fermer** pourra appeler la fonction `closeDraft` exportée par
 
 ## Intégration dans le projet Yeoman
 
-Copier les dossiers `app`, `components`, `helpers`, `labels`, `session`, `steps`, `styles` et `types` directement dans le `src` du projet Fortis. Fusionner le contenu de `labels` et `types` avec les dossiers déjà présents. Les deux fichiers `src/index.tsx` et `src/index.html` du POC servent au lancement autonome. Utiliser les points d’entrée générés par Yeoman pour le projet Fortis.
+Copier les dossiers `app`, `components`, `helpers`, `session`, `steps`, `styles` et `types` directement dans le `src` du projet Fortis. Ajouter les fichiers de `types` à ceux déjà présents. Les deux fichiers `src/index.tsx` et `src/index.html` du POC servent au lancement autonome. Utiliser les points d’entrée générés par Yeoman pour le projet Fortis.
 
-Copier le [fichier `application.tsx` complet](integration/yeoman/application.tsx) dans le `src` du projet Fortis. Il exporte `Application`, charge les traductions via `./labels`, appelle `I18n.init({ translations })`, puis monte le parcours. Le montage React et la configuration du portail sont pris en charge par le `src/index.tsx` de Yeoman.
+Copier le [fichier `application.tsx` complet](integration/yeoman/application.tsx) dans le `src` du projet Fortis. Il exporte `Application`, charge les traductions depuis le dossier `src/labels` fourni par Yeoman, appelle `I18n.init({ translations })`, puis monte le parcours. Le montage React et la configuration du portail sont pris en charge par le `src/index.tsx` de Yeoman.
 
 `apiPrefix` désigne la base qui précède `session`, `guarantee-types` et `guarantee-documents`. Le POC autonome utilise `/api`. Le portail peut fournir sa base via `data-api-prefix`. Si son contrat de session diffère, fournir la fonction `loadCurrentUser`, qui reçoit un `AbortSignal` et renvoie `{ id }` ou `null`.
 
